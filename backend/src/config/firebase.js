@@ -1,4 +1,5 @@
-import admin from 'firebase-admin';
+import { initializeApp, cert, getApps } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
 import { readFileSync } from 'node:fs';
 
 let serviceAccount;
@@ -11,8 +12,11 @@ if (process.env.FIREBASE_SERVICE_ACCOUNT) {
   );
 }
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount),
-});
+// Guard against double-initialization on Vercel warm starts
+if (!getApps().length) {
+  initializeApp({
+    credential: cert(serviceAccount),
+  });
+}
 
-export const db = admin.firestore();
+export const db = getFirestore();
