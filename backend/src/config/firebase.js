@@ -12,7 +12,6 @@ if (process.env.FIREBASE_SERVICE_ACCOUNT) {
   );
 }
 
-// Guard against double-initialization on Vercel warm starts
 if (!getApps().length) {
   initializeApp({
     credential: cert(serviceAccount),
