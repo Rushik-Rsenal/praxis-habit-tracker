@@ -3,3 +3,6 @@
 
 ## Solution
  - Praxis is a Habit Tracker that uses the Gemini API to provide repeatable actions based on a goal.  
+
+## Link
+https://praxis-habit-tracker-2w6d.vercel.app/
